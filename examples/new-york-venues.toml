@@ -1,0 +1,28 @@
+# New York venues: the LGBTQ+-specific venue types only, which keeps mainstream restaurants and cafes out of the run.
+#
+#     python -m tg_pipeline --config examples/new-york-venues.toml discover --dry-run
+
+[run]
+flow = "venue"
+country = "US"
+country_name = "United States"
+venue_types = ["Bars", "Dance Club", "Saunas", "Adults"]   # 4 types x 3 queries
+budget_usd = 1.00
+radius_km = 12
+output_dir = "../runs"
+
+[[cities]]
+name = "New York"
+timezone = "America/New_York"
+lat = 40.7420
+lng = -73.9900
+
+[expansion]
+enabled = true
+min_candidates = 15
+max_queries = 8
+platforms = ["Instagram", "Facebook"]
+axes = ["rewording", "nearby areas", "follow-ups on names found", "local platforms"]
+
+[poster]
+folder = "../posters"

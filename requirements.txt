@@ -1,0 +1,9 @@
+# Runtime dependencies (Python 3.12), pinned to the versions the production service is tested with.
+httpx==0.28.1                       # async HTTP client for every vendor call
+pydantic==2.13.5                    # validation of config, vendor answers and model output
+pydantic-settings==2.15.0           # .env loading
+rapidfuzz==3.14.6                   # fuzzy matching: quote verification, name similarity in the merge
+publicsuffixlist==1.0.2.20261007    # registrable domains, for URL identity
+structlog==26.1.0                   # structured logging with secret masking
+tenacity==9.2.1                     # retries with backoff in the metered HTTP client
+tzdata==2026.5                      # IANA time zones on systems without them (Windows)

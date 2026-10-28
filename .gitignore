@@ -1,0 +1,9 @@
+# Credentials, run output (third-party quotes and URLs) and local test images never go into version control.
+.env
+runs/
+posters/*
+!posters/README.md
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

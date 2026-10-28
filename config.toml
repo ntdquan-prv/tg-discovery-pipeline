@@ -1,0 +1,65 @@
+# Run parameters for `python -m tg_pipeline`. Every value is validated before the first call (tg_pipeline/demo/config.py);
+# an unknown key is an error. Keys and vendor-terms acceptance live in .env, never in this file.
+
+[run]
+flow = "event"                  # "event" or "venue"
+country = "US"                  # ISO 3166-1 alpha-2
+country_name = "United States"  # English name, used in the search queries
+window_days = 70                # events only: pages published in the last N days; events up to N days ahead score best
+venue_types = []                # venues only: e.g. ["Bars", "Saunas"]; empty means all ten types (3 queries each)
+providers = []                  # e.g. ["exa"]; empty means every provider that has a key and accepted terms
+budget_usd = 1.00               # hard cap for the whole run (every city, both passes); at most 10
+radius_km = 12                  # search area: a square of 2 x radius_km around each city centre
+event_pictures = true           # read each event page for its picture URLs (robots.txt honoured, nothing downloaded)
+output_dir = "runs"             # one folder per run, relative to this file
+
+# One table per city. lat/lng are optional: without them the city is looked up on OpenStreetMap (Nominatim).
+[[cities]]
+name = "New York"
+timezone = "America/New_York"
+lat = 40.7420                   # Chelsea / Flatiron: the centre of the city's LGBTQ+ neighbourhoods
+lng = -73.9900
+
+# [[cities]]
+# name = "Fire Island"
+# timezone = "America/New_York"
+# lat = 40.6550
+# lng = -73.0590
+
+[expansion]
+enabled = true
+always = false                  # true (or --expand): second pass on every city, even one with enough results
+min_candidates = 15             # otherwise a city that keeps fewer candidates than this gets a second pass
+max_queries = 8                 # queries the model may add in that pass
+languages = []                  # local languages (ISO 639-1), e.g. ["es"] for New York; at least half the new
+                                # queries are then written in them
+platforms = ["Instagram", "Facebook"]  # at least one query per platform names it ("... on Instagram")
+axes = ["rewording", "local language", "nearby areas", "dates and occasions", "follow-ups on names found", "local platforms", "social media posts"]
+
+# Reading images (the `poster` command): every image in the folder is read by a vision model on Bedrock.
+[poster]
+folder = "posters"                  # posters, adverts and letters saved as images
+model_id = "google.gemma-3-12b-it"  # vision model, called through Chat Completions with the same Bedrock token
+# base_url = "https://bedrock-mantle.us-east-1.api.aws/v1"   # only if AWS_BEDROCK_OPENAI_URL is not the right one
+input_usd_per_1m_tokens = 0.09      # Bedrock pricing page, US regions, read on 2026-10-26
+output_usd_per_1m_tokens = 0.29
+max_output_tokens = 2048
+
+# --- Extension points (tg_pipeline/demo/extensions.py) -------------------------------------------------------------
+# Designed, not built in this demo. `enabled = true` makes the run list the extension as skipped; it does nothing else.
+
+[socialcrawl]                       # social-platform search as one more SearchProvider
+enabled = false
+api_key_env = "SOCIALCRAWL_API_KEY" # the .env variable that will hold the key; needs the owner's acceptance of its terms
+
+[newsletters]                       # NewsletterSource: newsletters received by email (e.g. AWS SES into S3)
+enabled = false
+folder = "newsletters"
+
+[monitor]                           # ChangeMonitor: re-check known Travel Gay listings for changes
+enabled = false
+input_csv = "tg_listings.csv"
+
+[known_set]                         # KnownSet: drop or flag candidates Travel Gay already lists
+enabled = false
+input_csv = "tg_listings.csv"

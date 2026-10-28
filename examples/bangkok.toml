@@ -1,0 +1,32 @@
+# Bangkok events, with query expansion forced on so the Thai-language and social-platform queries can be evaluated.
+#
+#     python -m tg_pipeline --config examples/bangkok.toml discover --dry-run
+#     python -m tg_pipeline --config examples/bangkok.toml discover
+
+[run]
+flow = "event"
+country = "TH"
+country_name = "Thailand"
+window_days = 60
+budget_usd = 1.00               # one city with both passes
+radius_km = 15
+event_pictures = true
+output_dir = "../runs"          # relative to this file
+
+[[cities]]
+name = "Bangkok"
+timezone = "Asia/Bangkok"
+lat = 13.7563
+lng = 100.5018
+
+[expansion]
+enabled = true
+always = true                   # second pass even if the first one found enough
+min_candidates = 15
+max_queries = 8
+languages = ["th"]              # at least half the new queries in Thai, in Thai script
+platforms = ["Instagram", "Facebook"]
+axes = ["rewording", "local language", "nearby areas", "dates and occasions", "follow-ups on names found", "local platforms", "social media posts"]
+
+[poster]
+folder = "../posters"
