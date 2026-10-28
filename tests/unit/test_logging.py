@@ -1,10 +1,29 @@
+import importlib.util
 import json
 import logging
+import sys
 
 import pytest
 import structlog
 
 from tg_pipeline.logging import REDACTED, configure_logging, mask_text, redact_secrets
+
+
+def _not_installed(name: str, package: str | None = None) -> None:
+    return None
+
+
+def test_a_windows_terminal_without_colorama_gets_plain_logs_instead_of_a_crash(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(sys, "platform", "win32")
+    monkeypatch.setattr(sys.stdout, "isatty", lambda: True)
+    monkeypatch.setattr(importlib.util, "find_spec", _not_installed)  # colorama is not installed
+    monkeypatch.setattr(structlog.dev, "colorama", None)
+
+    configure_logging("WARNING")  # structlog raises SystemError here if it is asked for colours
+
+    logging.getLogger().handlers.clear()
 
 
 def test_credential_keys_are_masked_at_any_depth() -> None:

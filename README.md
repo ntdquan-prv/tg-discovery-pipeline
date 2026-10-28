@@ -27,7 +27,7 @@ tg-demo-pipeline/
     llm/                Bedrock client (OpenAI-compatible Responses API), output schemas, prompts
     pipelines/          query plans, extraction with quote verification, merge, scoring, geocoder
     demo/               the run, step by step (start with pipeline.py), report, CLI, extension points
-  tests/                703 offline tests: unit tests and vendor contract tests on recorded fixtures
+  tests/                704 offline tests: unit tests and vendor contract tests on recorded fixtures
   typings/              type stubs for publicsuffixlist
 ```
 
@@ -186,7 +186,7 @@ Designed, not built here. The contracts are in `tg_pipeline/demo/extensions.py`.
 
 ```
 pip install -r requirements-dev.txt
-python -m pytest            # 703 tests, offline: HTTP is mocked (respx) or providers are fakes
+python -m pytest            # 704 tests, offline: HTTP is mocked (respx) or providers are fakes
 python -m ruff check .
 python -m pyright           # strict mode
 ```

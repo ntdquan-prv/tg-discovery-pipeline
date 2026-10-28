@@ -7,3 +7,4 @@ publicsuffixlist==1.0.2.20261007    # registrable domains, for URL identity
 structlog==26.1.0                   # structured logging with secret masking
 tenacity==9.2.1                     # retries with backoff in the metered HTTP client
 tzdata==2026.5                      # IANA time zones on systems without them (Windows)
+colorama==0.4.6; sys_platform == "win32"   # coloured console logs on Windows terminals

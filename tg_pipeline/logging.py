@@ -1,5 +1,6 @@
 """Structured logging with secret redaction."""
 
+import importlib.util
 import logging
 import re
 import sys
@@ -55,6 +56,17 @@ def redact_secrets(_logger: WrappedLogger, _method_name: str, event_dict: EventD
     return {k: REDACTED if _is_sensitive(k) else _redact(v) for k, v in event_dict.items()}
 
 
+def _can_colour() -> bool:
+    """Colours only on an interactive terminal, and on Windows only when colorama is installed.
+
+    structlog's console renderer raises ``SystemError`` on Windows when asked for colours without colorama, so a
+    missing optional package must cost the colours, never the run.
+    """
+    if not sys.stdout.isatty():
+        return False
+    return sys.platform != "win32" or importlib.util.find_spec("colorama") is not None
+
+
 def configure_logging(level: str = "INFO", *, json_logs: bool = False) -> None:
     """Route structlog and the standard library through one renderer (JSON in production)."""
     shared: list[Processor] = [
@@ -71,7 +83,7 @@ def configure_logging(level: str = "INFO", *, json_logs: bool = False) -> None:
         cache_logger_on_first_use=False,
     )
     renderer: Processor = (
-        structlog.processors.JSONRenderer() if json_logs else structlog.dev.ConsoleRenderer(colors=sys.stdout.isatty())
+        structlog.processors.JSONRenderer() if json_logs else structlog.dev.ConsoleRenderer(colors=_can_colour())
     )
     formatter = structlog.stdlib.ProcessorFormatter(
         foreign_pre_chain=shared,
