@@ -309,12 +309,8 @@ def render_html(summary: Summary, rows: Sequence[Row], dropped: Sequence[Sequenc
         ("Candidates", summary.candidates),
         ("Found only by query expansion", summary.from_expansion),
         ("Rejected", json.dumps(summary.rejected)),
-        ("AI reader", json.dumps(summary.ai_reader)),
-        ("Calls", f"{summary.calls_ok} ok, {summary.calls_failed} failed"),
         ("Providers", ", ".join(summary.providers)),
         ("Skipped", json.dumps(summary.skipped)),
-        ("Errors", " | ".join(summary.errors)),
-        ("Problems", json.dumps(summary.problems)),
     ]
     costs = [(name, f"{usd:.4f}") for name, usd in summary.cost_by_provider.items()]
     head = ["City", "Name", "When", "Place", "LGBTQ+", "Score", "Expansion", "Providers", "Quote", "Source", "Details"]
@@ -362,9 +358,12 @@ summary {{ cursor: pointer; color: #2f6fb0; }}
 <p>Started {html.escape(summary.started_at)}. Nothing here is published: candidates wait for review.</p>
 <h2>Summary</h2>{html_table(["", ""], facts)}
 <h2>Cost by provider</h2>{html_table(["Provider", "USD"], costs)}
-<h2>Queries asked</h2>
-<p>"first": the standard queries. "expansion": written by the model on the second pass. A candidate found by several
-queries is counted on each of their rows.</p>{asked}
+<h2>Seed queries</h2>
+<p>"first": the standard seed queries. "expansion": written by the model on the second pass. A candidate found by
+several queries is counted on each of their rows.</p>
+<p>This seed set is a starting point, not a fixed list. It can be extended and rebuilt from data mining: the queries,
+wordings, languages and platforms that led to the most candidates here (and to approved listings later) can be promoted
+into the seed set for each city, and those that led to nothing retired.</p>{asked}
 <h2>Candidates</h2>{html_table(head, body, paged=True)}
 <h2>Rejected ({len(dropped)})</h2>
 <p>Merged drafts the scoring dropped, with the reason; they are not in the candidates or the CSV.</p>

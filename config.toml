@@ -2,29 +2,41 @@
 # an unknown key is an error. Keys and vendor-terms acceptance live in .env, never in this file.
 
 [run]
-flow = "event"                  # "event" or "venue"
-country = "US"                  # ISO 3166-1 alpha-2
-country_name = "United States"  # English name, used in the search queries
-window_days = 70                # events only: pages published in the last N days; events up to N days ahead score best
+flow = "venue"                  # "event" or "venue"
+country = "TH"                  # ISO 3166-1 alpha-2
+country_name = "Thailand"  # English name, used in the search queries
+window_days = 90                # events only: pages published in the last N days; events up to N days ahead score best
 venue_types = []                # venues only: e.g. ["Bars", "Saunas"]; empty means all types (3 queries each)
 providers = []                  # e.g. ["exa"]; empty means every provider that has a key and accepted terms
 budget_usd = 1.00               # hard cap for the whole run (every city, both passes); at most 10
-radius_km = 12                  # search area: a square of 2 x radius_km around each city centre
+radius_km = 25                  # search area: a square of 2 x radius_km around each city centre
 event_pictures = true           # read each event page for its picture URLs (robots.txt honoured, nothing downloaded)
 output_dir = "runs"             # one folder per run, relative to this file
 
 # One table per city. lat/lng are optional: without them the city is looked up on OpenStreetMap (Nominatim).
 [[cities]]
-name = "New York"
-timezone = "America/New_York"
-lat = 40.7420                   # Chelsea / Flatiron: the centre of the city's LGBTQ+ neighbourhoods
-lng = -73.9900
+name = "Bangkok"
+timezone = "Asia/Bangkok"
+lat = 13.7563
+lng = 100.5018
 
-# [[cities]]
-# name = "Fire Island"
-# timezone = "America/New_York"
-# lat = 40.6550
-# lng = -73.0590
+[[cities]]
+name = "Koh Phi Phi"
+timezone = "Asia/Bangkok"
+lat = 7.7407                    # Ton Sai village on Phi Phi Don; the radius also covers Phi Phi Leh
+lng = 98.7784
+
+#[[cities]]
+#name = "Fire Island"
+#timezone = "America/New_York"
+#lat = 40.6550
+#lng = -73.0590
+
+#[[cities]]
+#name = "Miami"
+#timezone = "America/New_York"
+#lat = 25.7826                   # South Beach: the centre of the city's LGBTQ+ scene; the radius also covers downtown
+#lng = -80.1341
 
 [expansion]
 enabled = true

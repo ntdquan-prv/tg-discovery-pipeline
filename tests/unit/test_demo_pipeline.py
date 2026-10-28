@@ -173,7 +173,9 @@ async def test_the_report_holds_every_field_of_every_candidate_and_every_rejecte
     page = (folder / "report.html").read_text(encoding="utf-8")
     assert "<details>" in page
     assert page.count('<table class="paged">') == 2  # candidates and rejected get page controls
-    assert "Queries asked" in page
+    assert "Seed queries" in page
+    assert "AI reader" not in page
+    assert "<td>Errors</td>" not in page
     assert "gay events in Testville this month" in page
     assert "Rejected (1)" in page
     assert "Old Party" in page
